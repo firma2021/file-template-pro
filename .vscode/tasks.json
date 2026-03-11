@@ -1,0 +1,55 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "command": "pnpm",
+            "args": ["run", "watch"],
+            "problemMatcher": {
+                "owner": "webpack",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+)\\s*-\\s*(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "message": 4
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "webpack \\d+\\.\\d+\\.\\d+",
+                    "endsPattern": "webpack compiled"
+                }
+            },
+            "isBackground": true,
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "label": "pnpm: watch",
+            "detail": "webpack --watch (background)"
+        },
+        {
+            "type": "shell",
+            "command": "pnpm",
+            "args": ["run", "compile"],
+            "problemMatcher": ["$eslint-compact"],
+            "group": "build",
+            "label": "pnpm: compile",
+            "detail": "webpack"
+        },
+        {
+            "type": "shell",
+            "command": "pnpm",
+            "args": ["run", "compile-tests"],
+            "problemMatcher": "$tsc",
+            "group": "build",
+            "label": "pnpm: compile-tests",
+            "detail": "tsc -p . --outDir out"
+        }
+    ]
+}

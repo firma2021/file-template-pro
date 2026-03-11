@@ -1,0 +1,147 @@
+{
+    "name": "file-templates-pro",
+    "displayName": "File Templates Pro",
+    "description": "A VSCode extension for file templates and project scaffolding. Auto-generate file headers and project structures with customizable templates.",
+    "version": "1.0.1",
+    "publisher": "firma",
+    "license": "MIT",
+    "icon": "resources/icon.png",
+    "engines": {
+        "vscode": "^1.100.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Snippets",
+        "Other"
+    ],
+    "keywords": [
+        "template",
+        "scaffold",
+        "file header",
+        "boilerplate",
+        "code generation",
+        "snippet",
+        "文件模板",
+        "脚手架",
+        "文件头"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/firma2021/file-templates-pro.git"
+    },
+    "bugs": {
+        "url": "https://github.com/firma2021/file-templates-pro/issues"
+    },
+    "homepage": "https://github.com/firma2021/file-templates-pro#readme",
+    "changelog": "CHANGELOG.md",
+    "activationEvents": [
+        "onLanguage:*",
+        "workspaceContains:**/*"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "fileTemplatesPro.createScaffold",
+                "title": "File Templates Pro: Create Project Scaffold"
+            },
+            {
+                "command": "fileTemplatesPro.openPanel",
+                "title": "File Templates Pro: Open Templates Panel"
+            }
+        ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "fileTemplatesPro",
+                    "title": "File Templates Pro",
+                    "icon": "resources/icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "fileTemplatesPro": [
+                {
+                    "type": "webview",
+                    "id": "fileTemplatesPro.mainView",
+                    "name": "Templates"
+                }
+            ]
+        },
+        "menus": {
+            "view/title": [
+                {
+                    "command": "fileTemplatesPro.openPanel",
+                    "when": "view == fileTemplatesPro.mainView",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "File Templates Pro",
+            "properties": {
+                "fileTemplatesPro.constants": {
+                    "type": "object",
+                    "default": { },
+                    "description": "User-defined constants. e.g., { \"user\": \"kiki\", \"company\": \"MyCorp\" }",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "fileTemplatesPro.fileTemplates": {
+                    "type": "object",
+                    "default": { },
+                    "description": "File templates by glob pattern. Value can be a string or array of strings (each element is a line). Built-in: ${filename}, ${year}, ${month}, ${day}, ${hour}, ${minute}, ${second}, ${weekday}(1-7). User constants and unknown variables prompt for input.",
+                    "additionalProperties": {
+                        "oneOf": [
+                            { "type": "string" },
+                            { "type": "array", "items": { "type": "string" } }
+                        ]
+                    }
+                },
+                "fileTemplatesPro.scaffolds": {
+                    "type": "object",
+                    "default": { },
+                    "description": "Custom project scaffolds. Supports nested directories (e.g., 'src/utils/helper.h').",
+                    "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                            "description": { "type": "string" },
+                            "files": {
+                                "type": "object",
+                                "additionalProperties": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "pnpm run package",
+        "compile": "webpack",
+        "watch": "webpack --watch",
+        "package": "webpack --mode production --devtool hidden-source-map",
+        "compile-tests": "tsc -p . --outDir out",
+        "watch-tests": "tsc -p . -w --outDir out",
+        "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+        "lint": "eslint src",
+        "test": "vscode-test",
+        "dev": "pnpm run watch"
+    },
+    "packageManager": "pnpm@9.15.1",
+    "devDependencies": {
+        "@types/vscode": "^1.100.0",
+        "@types/mocha": "^10.0.10",
+        "@types/node": "20.x",
+        "@typescript-eslint/eslint-plugin": "^8.31.1",
+        "@typescript-eslint/parser": "^8.31.1",
+        "eslint": "^9.25.1",
+        "typescript": "^5.8.3",
+        "ts-loader": "^9.5.2",
+        "webpack": "^5.99.7",
+        "webpack-cli": "^6.0.1",
+        "@vscode/test-cli": "^0.0.10",
+        "@vscode/test-electron": "^2.5.2"
+    }
+}
